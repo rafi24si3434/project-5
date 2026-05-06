@@ -7,11 +7,11 @@ import Loading from "./components/Loading";
 /* Pages */
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 
-const Patients = lazy(() => import("./pages/Patients"));
-const AddPatients = lazy(() => import("./pages/AddPatients"));
+const Member = lazy(() => import("./pages/Member"));
+const AddMember = lazy(() => import("./pages/AddMember"));
 
-const Schedule = lazy(() => import("./pages/Schedule"));
-const AddSchedule = lazy(() => import("./pages/AddSchedule"));
+const Order = lazy(() => import("./pages/Order"));
+const AddOrder = lazy(() => import("./pages/AddOrder"));
 
 const ErrorPage = lazy(() => import("./pages/ErrorPage"));
 
@@ -23,6 +23,8 @@ const Forgot = lazy(() => import("./pages/auth/Forgot"));
 /* Layout */
 const MainLayout = lazy(() => import("./layouts/MainLayout"));
 const AuthLayout = lazy(() => import("./layouts/AuthLayout"));
+
+const Laporan = lazy(() => import("./pages/Laporan"));
 
 /* Protected Route */
 const ProtectedRoute = ({ children }) => {
@@ -53,12 +55,15 @@ function App() {
           <Route path="/" element={<Dashboard />} />
 
           {/* PATIENTS */}
-          <Route path="/patients" element={<Patients />} />
-          <Route path="/patients/add" element={<AddPatients />} />
+          <Route path="/Members" element={<Member />} />
+          <Route path="/Members/add" element={<AddMember />} />
 
-          {/* SCHEDULE */}
-          <Route path="/schedule" element={<Schedule />} />
-          <Route path="/schedule/add" element={<AddSchedule />} />
+          {/* ORDERS */}
+          <Route path="/Orders" element={<Order />} />
+          <Route path="/Orders/add" element={<AddOrder />} />
+
+          {/* Laporan */}
+          <Route path="/reports" element={<Laporan />} />
 
           {/* ERROR */}
           <Route path="/400" element={<ErrorPage code="400" />} />

@@ -1,110 +1,124 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, Link } from "react-router-dom";
+import { 
+  HiCheckCircle, 
+  HiOutlineSparkles, 
+  HiOutlineTrendingUp, 
+  HiOutlineShieldCheck 
+} from "react-icons/hi";
 
 export default function AuthLayout() {
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-8 font-sans"
-      style={{ background: "#f0f7ff", fontFamily: "'Geist', sans-serif" }}
-    >
-      <div className="w-full max-w-[520px] mx-auto">
+    <div className="min-h-screen flex flex-col md:flex-row font-sans bg-white">
+      
+      {/* SISI KIRI: VISUAL BRANDING (Hanya muncul di Desktop) */}
+      <div className="hidden md:flex md:w-1/2 bg-slate-900 relative overflow-hidden flex-col justify-between p-12 lg:p-16">
+        
+        {/* Dekorasi Background (Lingkaran Abstrak) */}
+        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-rose-600/20 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-5%] right-[-5%] w-[300px] h-[300px] bg-rose-500/10 rounded-full blur-[80px]"></div>
 
-        {/* Top Bar: Logo + Step Indicator */}
-        <div className="flex items-center justify-between mb-10">
-          <div className="flex items-center gap-2.5">
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: "#1769b0" }}
-            >
-              <svg viewBox="0 0 64 80" fill="white" style={{ width: 20, height: 20 }}>
-                <path d="M32 4C18 4 8 14 8 26c0 6 2 12 4 18l4 28c1 3 3 4 6 4s5-2 6-5l4-16 4 16c1 3 3 5 6 5s5-1 6-4l4-28c2-6 4-12 4-18C56 14 46 4 32 4z"/>
-              </svg>
-            </div>
-            <span style={{ fontFamily: "'Fraunces', serif", fontSize: "1.15rem", color: "#0a2540" }}>
-              Smile<span style={{ color: "#1769b0" }}>Dental</span>
-            </span>
+        {/* Logo & Brand Name */}
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-10 h-10 bg-rose-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-900/40">
+            <span className="text-white font-black text-xl">N</span>
           </div>
-          {/* Step dots */}
-          <div className="flex items-center gap-1.5">
-            {[true, false, false].map((active, i) => (
-              <div key={i} style={{
-                width: active ? 22 : 8, height: 8,
-                borderRadius: active ? 4 : "50%",
-                background: active ? "#1769b0" : "#d0e6fa",
-                transition: "all 0.2s"
-              }} />
+          <span className="text-white text-2xl font-black tracking-tight">
+            NETTO<span className="text-rose-500">LAUNDRY.</span>
+          </span>
+        </div>
+
+        {/* Value Proposition (Text Tengah) */}
+        <div className="relative z-10 max-w-lg">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full backdrop-blur-md mb-6">
+            <HiOutlineSparkles className="text-rose-400" />
+            <span className="text-xs font-bold text-rose-100 uppercase tracking-widest">Premium Admin Panel</span>
+          </div>
+          <h2 className="text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+            Kelola Bisnis <br/> 
+            <span className="text-rose-500 italic">Tanpa Noda.</span>
+          </h2>
+          
+          <div className="space-y-4">
+            {[
+              { icon: <HiOutlineTrendingUp />, text: "Pantau omzet real-time setiap cabang" },
+              { icon: <HiCheckCircle />, text: "Automasi status cucian pelanggan via WhatsApp" },
+              { icon: <HiOutlineShieldCheck />, text: "Keamanan data transaksi terenkripsi" }
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3 text-slate-300">
+                <span className="text-rose-500 text-xl">{item.icon}</span>
+                <p className="text-sm font-medium">{item.text}</p>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Hero Text */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 mb-3"
-            style={{ fontSize: "0.72rem", fontWeight: 500, letterSpacing: "0.12em",
-              textTransform: "uppercase", color: "#1769b0" }}>
-            <span style={{ display: "inline-block", width: 18, height: 1.5, background: "#1769b0" }} />
-            Portal Admin
-          </div>
-          <h1 style={{ fontFamily: "'Fraunces', serif", fontSize: "2.6rem", fontWeight: 300,
-            color: "#0a2540", lineHeight: 1.15, letterSpacing: "-0.02em" }}>
-            Selamat Datang <br/>
-            <em style={{ color: "#1769b0", fontStyle: "italic" }}>Klink Smile Dental</em>
-          </h1>
-          <p style={{ marginTop: "0.8rem", fontSize: "0.88rem", color: "#6b7f94", lineHeight: 1.65 }}>
-            Daftar sekali, kelola seluruh operasional klinik dari satu tempat yang aman.
+        {/* Footer Sisi Kiri */}
+        <div className="relative z-10">
+          <p className="text-slate-500 text-xs font-medium">
+            © 2026 Netto Laundry Group. All rights reserved.
           </p>
         </div>
-
-        {/* Card Form */}
-        <div className="rounded-2xl p-9"
-          style={{ background: "#fff", boxShadow: "0 2px 4px rgba(10,37,64,0.04), 0 12px 40px rgba(10,37,64,0.08)",
-            border: "1px solid rgba(10,37,64,0.06)" }}>
-          <Outlet />
-
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-6">
-            <div style={{ flex: 1, height: 1, background: "#e8f0f8" }} />
-            <span style={{ fontSize: "0.75rem", color: "#9bb5cf", whiteSpace: "nowrap" }}>atau masuk dengan</span>
-            <div style={{ flex: 1, height: 1, background: "#e8f0f8" }} />
-          </div>
-
-          {/* Social Buttons */}
-          <div className="flex gap-2.5">
-            {["Google", "Microsoft"].map((name) => (
-              <button key={name} style={{
-                flex: 1, padding: "10px", border: "1.5px solid #dce8f5",
-                borderRadius: 10, background: "#f8fbff", fontSize: "0.82rem",
-                color: "#3d5a73", cursor: "pointer", display: "flex",
-                alignItems: "center", justifyContent: "center", gap: 7,
-                fontFamily: "'Geist', sans-serif"
-              }}>
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Footer */}
-        <p className="text-center mt-7" style={{ fontSize: "0.84rem", color: "#7a93a8" }}>
-          Sudah punya akun?{" "}
-          <a href="/login" style={{ color: "#1769b0", fontWeight: 500, textDecoration: "none" }}>
-            Masuk di sini
-          </a>
-        </p>
-
-        {/* Trust Pills */}
-        <div className="flex gap-2 justify-center mt-5 flex-wrap">
-          {["Data Dienkripsi", "Terverifikasi", "Backup Otomatis"].map((label) => (
-            <span key={label} style={{
-              padding: "5px 12px", borderRadius: 999,
-              background: "#e8f2fc", fontSize: "0.72rem",
-              color: "#1769b0", fontWeight: 500
-            }}>
-              {label}
-            </span>
-          ))}
-        </div>
-
       </div>
+
+      {/* SISI KANAN: FORM AREA */}
+      <div className="w-full md:w-1/2 flex items-center justify-center p-8 bg-slate-50 md:bg-white">
+        <div className="w-full max-w-md">
+          
+          {/* Mobile Logo Only */}
+          <div className="flex md:hidden items-center justify-center gap-2 mb-10">
+            <div className="w-8 h-8 bg-rose-600 rounded-lg flex items-center justify-center shadow-lg">
+               <span className="text-white font-bold">N</span>
+            </div>
+            <span className="text-xl font-bold text-slate-800">NETTO.</span>
+          </div>
+
+          {/* Wrapper Konten dari Outlet */}
+          <div className="space-y-2 mb-8 text-center md:text-left">
+            <h3 className="text-3xl font-black text-slate-900 tracking-tight">Selamat Datang</h3>
+            <p className="text-slate-500 text-sm">Masuk ke akun Anda untuk mengelola operasional.</p>
+          </div>
+
+          {/* AREA FORM (INPUTS DLL) */}
+          <div className="bg-white md:bg-transparent p-0">
+             <Outlet />
+          </div>
+
+          {/* SOCIAL LOGIN */}
+          <div className="mt-8">
+            <div className="relative flex items-center justify-center mb-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-100"></div>
+              </div>
+              <span className="relative px-4 bg-white text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                Quick Access
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <button className="flex items-center justify-center gap-2 py-3 border border-slate-200 rounded-2xl hover:bg-slate-50 transition-all font-bold text-slate-600 text-xs">
+                <img src="https://www.svgrepo.com/show/475656/google.svg" className="w-4 h-4" alt="G" />
+                Google
+              </button>
+              <button className="flex items-center justify-center gap-2 py-3 border border-slate-200 rounded-2xl hover:bg-slate-50 transition-all font-bold text-slate-600 text-xs">
+                <img src="https://www.svgrepo.com/show/475661/microsoft.svg" className="w-4 h-4" alt="M" />
+                Microsoft
+              </button>
+            </div>
+          </div>
+
+          {/* FOOTER LINK */}
+          <div className="mt-10 text-center">
+            <p className="text-slate-500 text-sm">
+              Belum terdaftar sebagai mitra?{" "}
+              <Link to="/register" className="text-rose-600 font-bold hover:text-rose-700 transition-colors">
+                Hubungi Kami
+              </Link>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   );
 }

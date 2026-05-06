@@ -1,42 +1,37 @@
 import { NavLink } from "react-router-dom";
 
 const C = {
-  blue:   "#1769b0",
-  dark:   "#1258a0",
-  deeper: "#0a2540",
-  pale:   "#e8f2fc",
-  faint:  "#7a93a8",
-  muted:  "#b0c4d8",
-  bd:     "rgba(23,105,176,0.12)",
+  blue:   "#C8193C", // Warna utama (Merah Netto Laundry)
+  dark:   "#a31431", // Merah gelap untuk efek hover
+  deeper: "#2d060e", // Merah sangat gelap untuk background CTA card
+  pale:   "#fbe7eb", // Merah sangat muda untuk hover menu
+  faint:  "#64748b", // Slate-500 untuk teks sekunder
+  muted:  "#94a3b8", // Slate-400 untuk teks pudar
+  bd:     "rgba(200, 25, 60, 0.12)", // Border merah transparan
 };
 
 // ── Icons ─────────────────────────────────────────────────────
-const ToothIcon = () => (
-  <svg fill="white" viewBox="0 0 64 80" style={{ width: 20, height: 20 }}>
-    <path d="M32 4C18 4 8 14 8 26c0 6 2 12 4 18l4 28c1 3 3 4 6 4s5-2 6-5l4-16 4 16c1 3 3 5 6 5s5-1 6-4l4-28c2-6 4-12 4-18C56 14 46 4 32 4z"/>
-  </svg>
-);
 const DashIcon = () => (
   <svg style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
     <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
     <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
   </svg>
 );
-const PatientIcon = () => (
+const MemberIcon = () => (
   <svg style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
     <circle cx="9" cy="7" r="4"/>
     <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
   </svg>
 );
-const ScheduleIcon = () => (
+const OrderIcon = () => (
   <svg style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
     <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
     <line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/>
   </svg>
 );
-const MedRecordIcon = () => (
+const ReportIcon = () => (
   <svg style={{ width: 16, height: 16, flexShrink: 0 }} fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
     <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
     <rect x="9" y="3" width="6" height="4" rx="1"/>
@@ -94,17 +89,18 @@ function NavItem({ to, end, icon, label, badge }) {
         color: isActive ? "#fff" : C.faint,
       })}
       onMouseEnter={e => {
+        // Pengecekan RGB disesuaikan dengan warna #C8193C
         const isActive = e.currentTarget.style.background === C.blue
-          || e.currentTarget.style.background === "rgb(23, 105, 176)";
+          || e.currentTarget.style.background === "rgb(200, 25, 60)";
         if (!isActive) {
           e.currentTarget.style.background = C.pale;
           e.currentTarget.style.color = C.dark;
-          e.currentTarget.style.borderColor = "rgba(23,105,176,0.2)";
+          e.currentTarget.style.borderColor = C.bd;
         }
       }}
       onMouseLeave={e => {
         const isActive = e.currentTarget.style.background === C.blue
-          || e.currentTarget.style.background === "rgb(23, 105, 176)";
+          || e.currentTarget.style.background === "rgb(200, 25, 60)";
         if (!isActive) {
           e.currentTarget.style.background = "transparent";
           e.currentTarget.style.color = C.faint;
@@ -120,7 +116,7 @@ function NavItem({ to, end, icon, label, badge }) {
             <span style={{
               fontSize: 10, fontWeight: 600,
               padding: "2px 8px", borderRadius: 999,
-              background: isActive ? "rgba(255,255,255,0.2)" : "rgba(23,105,176,0.12)",
+              background: isActive ? "rgba(255,255,255,0.2)" : C.bd,
               color: isActive ? "#fff" : C.blue,
             }}>
               {badge}
@@ -169,18 +165,23 @@ export default function Sidebar() {
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 8px", marginBottom: 28 }}>
           <div style={{
             width: 38, height: 38, borderRadius: 11, flexShrink: 0,
-            background: C.blue, display: "flex", alignItems: "center", justifyContent: "center",
-            boxShadow: "0 4px 12px rgba(23,105,176,0.3)",
+            background: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: `0 4px 12px ${C.bd}`,
+            overflow: "hidden"
           }}>
-            <ToothIcon />
+            <img 
+              src="/img/logo2.png" 
+              alt="Netto Logo" 
+              style={{ width: "100150%", height: "100%", objectFit: "contain", padding: "4px" }} 
+            />
           </div>
           <div>
             <p style={{
               fontFamily: "'Fraunces', serif", fontSize: 20,
               lineHeight: 1, letterSpacing: "-0.01em",
-              margin: 0, color: C.deeper, fontWeight: 300,
+              margin: 0, color: "#1e293b", fontWeight: 700,
             }}>
-              Smile<em style={{ fontStyle: "italic", color: C.blue }}>Dental</em>
+              Netto<span style={{ color: C.blue, fontWeight: 300 }}>Laundry</span>
             </p>
             <p style={{ fontSize: 10, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 3, color: C.faint }}>
               Admin Portal
@@ -192,9 +193,9 @@ export default function Sidebar() {
         <div style={{ marginBottom: 24 }}>
           <SectionLabel>Menu Utama</SectionLabel>
           <NavItem to="/" end icon={<DashIcon />} label="Dashboard" badge="Baru" />
-          <NavItem to="/patients" icon={<PatientIcon />} label="Pasien" badge="48" />
-          <NavItem to="/schedule" icon={<ScheduleIcon />} label="Jadwal" badge="5" />
-          <NavItem to="/medical-records" icon={<MedRecordIcon />} label="Rekam Medis" />
+          <NavItem to="/members" icon={<MemberIcon />} label="Member" badge="48" />
+          <NavItem to="/orders" icon={<OrderIcon />} label="Order" badge="5" />
+          <NavItem to="/reports" icon={<ReportIcon />} label="Laporan" />
         </div>
 
         {/* Divider */}
@@ -223,16 +224,19 @@ export default function Sidebar() {
             width: 80, height: 80, borderRadius: "50%",
             background: C.blue, opacity: 0.35,
           }} />
-          {/* Tooth watermark */}
+          
+          {/* Washing Machine watermark */}
           <svg
-            viewBox="0 0 64 80" fill="white"
-            style={{ position: "absolute", bottom: -10, right: 10, width: 55, opacity: 0.05 }}
+            viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5"
+            style={{ position: "absolute", bottom: -10, right: 10, width: 65, opacity: 0.08 }}
           >
-            <path d="M32 4C18 4 8 14 8 26c0 6 2 12 4 18l4 28c1 3 3 4 6 4s5-2 6-5l4-16 4 16c1 3 3 5 6 5s5-1 6-4l4-28c2-6 4-12 4-18C56 14 46 4 32 4z"/>
+            <rect x="3" y="2" width="18" height="20" rx="2" ry="2"></rect>
+            <circle cx="12" cy="13" r="5"></circle>
+            <path d="M7 6h10"></path>
           </svg>
 
-          <p style={{ fontSize: 12.5, lineHeight: 1.6, marginBottom: 14, position: "relative", zIndex: 1, color: "#a8c8e8" }}>
-            Tambahkan jadwal konsultasi pasien baru hari ini.
+          <p style={{ fontSize: 12.5, lineHeight: 1.6, marginBottom: 14, position: "relative", zIndex: 1, color: "#fca5a5" }}>
+            Tambahkan order member baru hari ini.
           </p>
           <button
             style={{
@@ -248,13 +252,13 @@ export default function Sidebar() {
             onMouseLeave={e => e.currentTarget.style.background = C.blue}
           >
             <PlusIcon />
-            Tambah Jadwal
+            Tambah Order
           </button>
         </div>
 
         {/* Footer */}
         <div style={{ padding: "0 4px" }}>
-          <p style={{ fontSize: 11.5, fontWeight: 500, color: C.faint }}>SmileDental Admin</p>
+          <p style={{ fontSize: 11.5, fontWeight: 500, color: C.faint }}>NettoLaundry Admin</p>
           <p style={{ fontSize: 10, marginTop: 3, color: C.muted }}>© 2025 All Rights Reserved</p>
         </div>
       </div>

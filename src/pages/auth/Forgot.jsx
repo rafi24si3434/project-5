@@ -1,159 +1,74 @@
 import { Link } from "react-router-dom";
+import { HiOutlineMail, HiOutlineArrowNarrowLeft, HiOutlineInformationCircle, HiPaperAirplane } from "react-icons/hi";
 
 export default function Forgot() {
   return (
-    <div className="w-full space-y-6">
-
-      {/* Header */}
-      <div>
-        <div
-          className="flex items-center gap-2 mb-3"
-          style={{
-            fontSize: "0.72rem", fontWeight: 500,
-            letterSpacing: "0.12em", textTransform: "uppercase", color: "#1769b0",
-          }}
-        >
-          <span style={{ display: "inline-block", width: 18, height: 1.5, background: "#1769b0" }} />
-          Keamanan Akun
+    <div className="w-full max-w-sm mx-auto md:mx-0 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      
+      {/* HEADER */}
+      <div className="mb-8 text-center md:text-left">
+        <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-rose-50 rounded-full">
+          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+          <span className="text-[0.65rem] font-black tracking-[0.2em] uppercase text-rose-600">
+            Pemulihan Akses
+          </span>
         </div>
-        <h2
-          style={{
-            fontFamily: "'Fraunces', serif", fontSize: "2.2rem",
-            fontWeight: 300, color: "#0a2540", lineHeight: 1.15, letterSpacing: "-0.02em",
-          }}
-        >
-          Lupa kata<br />
-          <em style={{ color: "#1769b0", fontStyle: "italic" }}>sandi?</em>
+        <h2 className="text-3xl font-black text-slate-900 leading-tight tracking-tight">
+          Lupa Kata <span className="text-rose-600 italic">Sandi?</span>
         </h2>
-        <p style={{ marginTop: "0.6rem", fontSize: "0.88rem", color: "#6b7f94", lineHeight: 1.65 }}>
-          Tenang saja — masukkan email Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi.
+        <p className="mt-3 text-sm text-slate-500 leading-relaxed font-medium">
+          Jangan khawatir, masukkan email admin Anda di bawah. Kami akan mengirimkan instruksi pemulihan.
         </p>
       </div>
 
-      {/* Info Box */}
-      <div
-        className="flex items-start gap-3 px-4 py-3.5 rounded-xl"
-        style={{ background: "#e8f2fc", border: "1.5px solid #bdd8f5" }}
-      >
-        <svg
-          viewBox="0 0 24 24" fill="none" stroke="#1769b0" strokeWidth="1.8"
-          style={{ width: 18, height: 18, flexShrink: 0, marginTop: 1 }}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p style={{ fontSize: "0.82rem", color: "#1769b0", lineHeight: 1.6 }}>
-          Tautan reset akan dikirim ke email terdaftar dan berlaku selama <strong>15 menit</strong>.
+      {/* INFO BOX */}
+      <div className="flex items-start gap-3 px-4 py-4 rounded-[1.2rem] bg-slate-50 border border-slate-100 mb-8">
+        <HiOutlineInformationCircle className="text-xl text-rose-500 shrink-0 mt-0.5" />
+        <p className="text-[0.8rem] text-slate-600 leading-relaxed">
+          Tautan reset akan berlaku selama <strong className="text-slate-900">15 menit</strong>. Pastikan periksa folder spam jika email tidak muncul.
         </p>
       </div>
 
-      {/* Form */}
-      <form className="space-y-5" onSubmit={e => e.preventDefault()}>
+      {/* FORM */}
+      <form className="space-y-6" onSubmit={e => e.preventDefault()}>
 
-        {/* Email */}
-        <div>
-          <label
-            htmlFor="email"
-            className="block mb-1.5"
-            style={{ fontSize: "0.8rem", fontWeight: 500, color: "#0a2540", letterSpacing: "0.01em" }}
-          >
-            Alamat Email
+        {/* EMAIL INPUT */}
+        <div className="space-y-2">
+          <label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">
+            Email Terdaftar
           </label>
-          <div className="relative">
+          <div className="relative group">
             <input
               type="email"
               id="email"
               required
-              placeholder="nama@klinik.com"
-              className="appearance-none block w-full rounded-xl text-sm transition-all duration-200"
-              style={{
-                padding: "11px 14px 11px 38px",
-                border: "1.5px solid #dce8f5",
-                background: "#f8fbff",
-                color: "#0a2540",
-                outline: "none",
-                fontFamily: "'Geist', sans-serif",
-              }}
-              onFocus={e => {
-                e.target.style.borderColor = "#1769b0";
-                e.target.style.background = "#fff";
-                e.target.style.boxShadow = "0 0 0 3px rgba(23,105,176,0.1)";
-              }}
-              onBlur={e => {
-                e.target.style.borderColor = "#dce8f5";
-                e.target.style.background = "#f8fbff";
-                e.target.style.boxShadow = "none";
-              }}
+              placeholder="admin@nettolaundry.com"
+              className="w-full bg-slate-50 border border-slate-200 rounded-2xl py-3.5 px-12 text-sm text-slate-800 outline-none transition-all focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-500/5 group-hover:border-slate-300 font-medium"
             />
-            <svg
-              viewBox="0 0 24 24" fill="none" stroke="#b0c4d8" strokeWidth="1.8"
-              style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", width: 16, height: 16, pointerEvents: "none" }}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
+            <HiOutlineMail className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-slate-400 group-focus-within:text-rose-500 transition-colors" />
           </div>
         </div>
 
-        {/* Submit Button */}
-        <div className="pt-1">
-          <button
-            type="submit"
-            className="w-full flex items-center justify-center gap-2 rounded-xl text-white transition-all duration-200 active:scale-[0.99]"
-            style={{
-              padding: "13px",
-              background: "#1769b0",
-              border: "none",
-              cursor: "pointer",
-              fontFamily: "'Geist', sans-serif",
-              fontSize: "0.95rem",
-              fontWeight: 500,
-              boxShadow: "0 4px 16px rgba(23,105,176,0.3)",
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = "#1258a0"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "#1769b0"; }}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" style={{ width: 17, height: 17 }}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            Kirim Tautan Reset
-          </button>
-        </div>
+        {/* SUBMIT BUTTON */}
+        <button
+          type="submit"
+          className="w-full flex items-center justify-center gap-3 bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 rounded-2xl shadow-xl shadow-rose-200 transition-all active:scale-[0.98] group"
+        >
+          <HiPaperAirplane className="text-lg rotate-45 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          Kirim Instruksi
+        </button>
       </form>
 
-      {/* Divider */}
-      <div className="flex items-center gap-3">
-        <div style={{ flex: 1, height: 1, background: "#e8f0f8" }} />
-        <span style={{ fontSize: "0.75rem", color: "#9bb5cf" }}>atau</span>
-        <div style={{ flex: 1, height: 1, background: "#e8f0f8" }} />
+      {/* BACK TO LOGIN */}
+      <div className="mt-10 pt-6 border-t border-slate-50">
+        <Link
+          to="/login"
+          className="flex items-center justify-center gap-2 text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors group"
+        >
+          <HiOutlineArrowNarrowLeft className="text-lg group-hover:-translate-x-1 transition-transform" />
+          Kembali ke halaman login
+        </Link>
       </div>
-
-      {/* Back to Login */}
-      <Link
-        to="/login"
-        className="w-full flex items-center justify-center gap-2 rounded-xl transition-all duration-200"
-        style={{
-          padding: "12px",
-          border: "1.5px solid #dce8f5",
-          background: "#f8fbff",
-          color: "#1769b0",
-          fontFamily: "'Geist', sans-serif",
-          fontSize: "0.9rem",
-          fontWeight: 500,
-          textDecoration: "none",
-        }}
-        onMouseEnter={e => {
-          e.currentTarget.style.borderColor = "#1769b0";
-          e.currentTarget.style.background = "#fff";
-        }}
-        onMouseLeave={e => {
-          e.currentTarget.style.borderColor = "#dce8f5";
-          e.currentTarget.style.background = "#f8fbff";
-        }}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="#1769b0" strokeWidth="2" style={{ width: 16, height: 16 }}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Kembali ke halaman masuk
-      </Link>
 
     </div>
   );
