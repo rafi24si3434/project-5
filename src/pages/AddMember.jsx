@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+// Icons dari Heroicons (via react-icons)
 import { 
   HiUser, 
   HiPhone, 
@@ -7,10 +8,11 @@ import {
   HiArrowLeft,
   HiExclamationCircle,
   HiIdentification,
-  HiClipboardCheck
+  HiBadgeCheck,
+  HiSparkles
 } from "react-icons/hi";
 
-export default function AddPatients() {
+export default function AddMembers() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -35,157 +37,186 @@ export default function AddPatients() {
     e.preventDefault();
 
     if (!form.name || !form.phone) {
-      setError("Nama pelanggan dan nomor HP wajib diisi!");
+      setError("Nama member dan nomor WhatsApp wajib diisi!");
       return;
     }
 
-    console.log("DATA PELANGGAN BARU:", form);
-    alert("Pelanggan berhasil didaftarkan ke sistem Netto Laundry!");
-    navigate("/patients"); // Asumsi ini halaman daftar pelanggan
+    console.log("DATA MEMBER BARU:", form);
+    alert("Member baru berhasil diaktivasi!");
+    navigate("/members"); // Kembali ke halaman Data Member
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 md:p-10 font-sans">
-      <div className="max-w-3xl mx-auto space-y-6">
-        
-        {/* BACK BUTTON */}
-        <button 
-          onClick={() => navigate("/patients")}
-          className="group flex items-center gap-2 text-slate-500 hover:text-rose-600 font-bold text-sm transition-all w-fit"
-        >
-          <HiArrowLeft className="text-lg group-hover:-translate-x-1 transition-transform" />
-          Kembali ke Database
-        </button>
+    // Background utama menggunakan Pink super soft agar match dengan estetik foto 2
+    <div className="relative min-h-screen bg-pink-50/40 font-sans overflow-hidden selection:bg-pink-200/60 transition-all selection:text-pink-900">
+      
+      {/* Background Decorative Orbs - Menambahkan efek 'soft glow' agar halaman form terasa hidup */}
+      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-pink-100 rounded-full blur-[120px] -z-10 opacity-70"></div>
+      <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-white rounded-full blur-[130px] -z-10 opacity-80"></div>
 
-        {/* MAIN CARD */}
-        <div className="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+      {/* Wrapper Utama dengan Padding */}
+      <div className="max-w-7xl mx-auto p-4 md:p-10 space-y-10 animate-in fade-in duration-700 relative z-10">
+        
+        {/* ── HEADER SECTION ── */}
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+          <div className="space-y-2">
+            {/* Tag Kategori (Aksen Modern) */}
+            <div className="flex items-center gap-2 mb-1">
+              <HiSparkles className="text-pink-400" />
+              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-pink-400">Onboarding Pelanggan</p>
+            </div>
+            {/* Judul dengan aksen gradient soft pink */}
+            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 tracking-tighter leading-tight">
+              Aktivasi <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-400">Member Baru</span>
+            </h1>
+            <p className="text-slate-500 font-medium italic mt-1 max-w-xl">
+              Entry data pelanggan ke dalam ekosistem Chae Laundry untuk mulai mengelola pesanan mereka.
+            </p>
+          </div>
           
-          {/* HEADER */}
-          <div className="px-8 md:px-12 pt-10 pb-8 bg-gradient-to-r from-slate-900 to-slate-800">
-            <div className="flex items-center gap-4 mb-2">
-               <div className="p-3 bg-rose-600 rounded-2xl shadow-lg shadow-rose-900/20">
-                  <HiUser className="text-white text-2xl" />
+          {/* Tombol Batal yang senada dengan estetik 'filter' di foto 2 */}
+          <button 
+            onClick={() => navigate("/members")}
+            className="group flex items-center gap-2.5 px-6 py-3.5 bg-white border border-pink-100 rounded-[1.25rem] text-slate-600 hover:text-pink-600 hover:border-pink-200 font-bold text-sm transition-all shadow-sm hover:shadow-pink-500/10 active:scale-95"
+          >
+            <HiArrowLeft className="text-lg group-hover:-translate-x-1.5 transition-transform" />
+            Batal & Kembali
+          </button>
+        </div>
+
+        {/* ── SPLIT LAYOUT: INFO PANEL & FORM ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Sisi Kiri: PANEL INFO (Sekarang Putih Bersih dengan Aksen Pink) */}
+          <div className="lg:col-span-1 space-y-6">
+            <div className="bg-white p-9 rounded-[2.5rem] border border-pink-50 shadow-lg shadow-pink-500/5 relative overflow-hidden group">
+               {/* Decorative Icon */}
+               <HiBadgeCheck className="absolute -right-8 -top-8 text-[12rem] text-pink-50 rotate-12 group-hover:scale-110 transition-transform duration-700" />
+               
+               <div className="relative z-10">
+                 <div className="w-14 h-14 bg-pink-100 text-pink-500 rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-inner border border-pink-200/50">
+                    <HiBadgeCheck />
+                 </div>
+                 <h3 className="text-xl font-bold text-slate-800 mb-2">Benefit Member</h3>
+                 <ul className="space-y-4 text-slate-600 text-sm font-medium">
+                   <li className="flex items-center gap-3">
+                     <div className="w-2 h-2 bg-pink-400 rounded-full"></div> Tracking via WhatsApp
+                   </li>
+                   <li className="flex items-center gap-3">
+                     <div className="w-2 h-2 bg-pink-400 rounded-full"></div> Poin Reward Transaksi
+                   </li>
+                   <li className="flex items-center gap-3">
+                     <div className="w-2 h-2 bg-pink-400 rounded-full"></div> Riwayat Cuci Terpusat
+                   </li>
+                 </ul>
                </div>
-               <div>
-                  <h1 className="text-2xl font-black text-white tracking-tight">Registrasi Pelanggan</h1>
-                  <p className="text-slate-400 text-sm font-medium">
-                    Tambahkan profil pelanggan baru untuk mulai mencatat pesanan.
-                  </p>
-               </div>
+            </div>
+
+            {/* Panel Tips/Petunjuk */}
+            <div className="bg-white p-7 rounded-[2rem] border border-pink-100/50 shadow-sm shadow-pink-500/5 flex gap-4 items-center">
+                <div className="text-3xl">💡</div>
+               <p className="text-pink-800 text-xs font-semibold leading-relaxed italic">
+                 <span className="font-bold text-pink-500">Tips Admin:</span> Pastikan nomor WhatsApp aktif untuk fitur notifikasi otomatis saat cucian selesai diproses.
+               </p>
             </div>
           </div>
 
-          <div className="p-8 md:p-12">
-            {/* ERROR BANNER */}
-            {error && (
-              <div className="mb-8 flex items-center gap-3 bg-rose-50 text-rose-600 px-5 py-4 rounded-2xl border border-rose-100 text-sm font-bold animate-shake">
-                <HiExclamationCircle className="text-xl shrink-0" />
-                {error}
-              </div>
-            )}
-
-            {/* FORM */}
-            <form onSubmit={handleSubmit} className="space-y-7">
+          {/* Sisi Kanan: FORM AKTIVASI (Putih Bersih dengan Aksen Pink Lembut) */}
+          <div className="lg:col-span-2 relative">
+            {/* Container Form Utama */}
+            <div className="bg-white/90 backdrop-blur-xl rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-pink-500/5 border border-white relative overflow-hidden">
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              {/* Banner Error (Bila ada) */}
+              {error && (
+                <div className="mb-8 flex items-center gap-3 bg-rose-50 text-rose-600 px-6 py-4 rounded-2xl border border-rose-100 text-sm font-bold animate-pulse">
+                  <HiExclamationCircle className="text-xl shrink-0" />
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-8 relative z-10 transition-all duration-300">
                 
-                {/* Nama Lengkap */}
-                <div className="md:col-span-2 space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">
-                    Nama Pelanggan <span className="text-rose-500">*</span>
-                  </label>
+                {/* Field: Nama Lengkap */}
+                <div className="space-y-2.5">
+                  <label className="text-[11px] font-black uppercase tracking-[0.3em] text-slate-400 ml-1">Nama Lengkap Member <span className="text-pink-500">*</span></label>
                   <div className="relative group">
-                    <HiIdentification className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl group-focus-within:text-rose-500 transition-colors" />
+                    <HiIdentification className="absolute left-5 top-1/2 -translate-y-1/2 text-pink-200 text-xl group-focus-within:text-pink-500 transition-colors" />
                     <input
                       type="text"
                       name="name"
-                      placeholder="Contoh: Budi Santoso"
+                      placeholder="Masukkan nama sesuai KTP"
                       value={form.name}
                       onChange={handleChange}
-                      className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 focus:border-rose-500 transition-all text-sm font-bold text-slate-700"
+                      // Input field menggunakan warna bg super soft pink/putih, border pink tipis, focus pink pekat
+                      className="w-full pl-14 pr-6 py-4.5 bg-pink-50/50 border border-pink-100 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-100 focus:border-pink-300 transition-all text-sm font-bold text-slate-700 shadow-inner placeholder:text-pink-200"
                     />
                   </div>
                 </div>
 
-                {/* Nomor HP */}
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">
-                    WhatsApp / No. HP <span className="text-rose-500">*</span>
-                  </label>
-                  <div className="relative group">
-                    <HiPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl group-focus-within:text-rose-500 transition-colors" />
-                    <input
-                      type="text"
-                      name="phone"
-                      placeholder="0812xxxx"
-                      value={form.phone}
-                      onChange={handleChange}
-                      className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 focus:border-rose-500 transition-all text-sm font-bold text-slate-700"
-                    />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {/* Field: No WhatsApp */}
+                  <div className="space-y-2.5">
+                    <label className="text-[11px] font-black uppercase tracking-[0.3em] text-slate-400 ml-1">No. WhatsApp <span className="text-pink-500">*</span></label>
+                    <div className="relative group">
+                      <HiPhone className="absolute left-5 top-1/2 -translate-y-1/2 text-pink-200 text-xl group-focus-within:text-pink-500 transition-colors" />
+                      <input
+                        type="text"
+                        name="phone"
+                        placeholder="0812345678..."
+                        value={form.phone}
+                        onChange={handleChange}
+                        className="w-full pl-14 pr-6 py-4.5 bg-pink-50/50 border border-pink-100 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-100 focus:border-pink-300 transition-all text-sm font-bold text-slate-700 shadow-inner placeholder:text-pink-200"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Tipe Pelanggan */}
-                <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">
-                    Tipe Membership
-                  </label>
-                  <div className="relative">
+                  {/* Field: Kategori Membership */}
+                  <div className="space-y-2.5">
+                    <label className="text-[11px] font-black uppercase tracking-[0.3em] text-slate-400 ml-1">Kategori Membership</label>
                     <select
                       name="type"
                       value={form.type}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 focus:border-rose-500 transition-all text-sm font-bold text-slate-700 appearance-none cursor-pointer"
+                      // Select field disesuaikan gayanya
+                      className="w-full px-6 py-4.5 bg-pink-50/50 border border-pink-100 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-100 focus:border-pink-300 transition-all text-sm font-bold text-slate-700 cursor-pointer appearance-none shadow-inner"
                     >
-                      <option value="Regular">Regular</option>
-                      <option value="Premium">Premium (Diskon 10%)</option>
-                      <option value="Corporate">Corporate / Hotel</option>
+                      <option value="Regular">Regular Member</option>
+                      <option value="Premium">Premium Member (Gold)</option>
+                      <option value="Corporate">Corporate / B2B</option>
                     </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
-                      <HiClipboardCheck className="text-xl" />
-                    </div>
                   </div>
                 </div>
 
-                {/* Alamat */}
-                <div className="md:col-span-2 space-y-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">
-                    Alamat Lengkap
-                  </label>
+                {/* Field: Alamat */}
+                <div className="space-y-2.5">
+                  <label className="text-[11px] font-black uppercase tracking-[0.3em] text-slate-400 ml-1">Alamat Penjemputan</label>
                   <div className="relative group">
-                    <HiLocationMarker className="absolute left-4 top-5 text-slate-400 text-xl group-focus-within:text-rose-500 transition-colors" />
+                    <HiLocationMarker className="absolute left-5 top-6 text-pink-200 text-xl group-focus-within:text-pink-500 transition-colors" />
                     <textarea
                       name="address"
                       rows="3"
-                      placeholder="Masukkan alamat domisili untuk layanan antar-jemput..."
+                      placeholder="Alamat lengkap rumah/kantor..."
                       value={form.address}
                       onChange={handleChange}
-                      className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 focus:border-rose-500 transition-all text-sm font-bold text-slate-700 resize-none"
+                      className="w-full pl-14 pr-6 py-4.5 bg-pink-50/30 border border-pink-100 rounded-2xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-100 focus:border-pink-300 transition-all text-sm font-bold text-slate-700 resize-none shadow-inner placeholder:text-pink-200"
                     />
                   </div>
                 </div>
-              </div>
 
-              {/* ACTION BUTTONS */}
-              <div className="flex flex-col-reverse sm:flex-row gap-4 pt-8 border-t border-slate-100 mt-4">
-                <button
-                  type="button"
-                  onClick={() => navigate("/patients")}
-                  className="flex-1 px-6 py-4 rounded-2xl font-black text-slate-500 bg-slate-100 hover:bg-slate-200 transition-all uppercase tracking-widest text-xs"
-                >
-                  Batalkan
-                </button>
+                {/* SUBMIT BUTTON - Menggunakan gradasi soft pink/rose (seperti tombol di foto 2 tapi lebih lebar) */}
                 <button
                   type="submit"
-                  className="flex-[2] px-8 py-4 rounded-2xl font-black text-white bg-rose-600 hover:bg-rose-700 shadow-xl shadow-rose-200 transition-all active:scale-95 uppercase tracking-widest text-xs"
+                  className="w-full mt-6 bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 hover:from-pink-500 hover:via-pink-600 hover:to-rose-500 text-white py-5 rounded-[1.5rem] font-extrabold uppercase tracking-[0.2em] text-xs shadow-xl shadow-pink-500/20 transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-3 group"
                 >
-                  Simpan Pelanggan Baru
+                  <HiUser className="text-xl group-hover:scale-110 transition-transform" />
+                  Finalisasi Registrasi Member
                 </button>
-              </div>
 
-            </form>
+              </form>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
   );

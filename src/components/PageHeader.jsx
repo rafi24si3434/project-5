@@ -8,21 +8,11 @@ export default function PageHeader({
   addLabel,
 }) {
   return (
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 bg-white p-6 rounded-[2rem] border border-rose-50 shadow-sm">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 bg-white/90 backdrop-blur-md p-6 rounded-[2rem] border border-pink-100 shadow-sm">
 
       {/* Left: Title & Breadcrumb */}
       <div>
-        <h1
-          style={{
-            fontFamily: "'Inter', sans-serif", // Menggunakan font yang lebih clean
-            fontSize: "clamp(1.5rem, 3vw, 2rem)",
-            fontWeight: 800,
-            color: "#4c0519", // Rose 900
-            lineHeight: 1.2,
-            letterSpacing: "-0.03em",
-            margin: 0,
-          }}
-        >
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-tight tracking-tight m-0">
           {title}
         </h1>
 
@@ -33,28 +23,24 @@ export default function PageHeader({
               return (
                 <span key={index} className="flex items-center gap-2">
                   <span
-                    style={{
-                      fontSize: "0.75rem",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.05em",
-                      fontWeight: isLast ? 700 : 500,
-                      color: isLast ? "#e11d48" : "#94a3b8", // Rose 600 : Slate 400
-                      cursor: isLast ? "default" : "pointer",
-                      transition: "all 0.2s",
-                    }}
-                    onMouseEnter={e => { if (!isLast) e.currentTarget.style.color = "#e11d48"; }}
-                    onMouseLeave={e => { if (!isLast) e.currentTarget.style.color = "#94a3b8"; }}
+                    className={`text-xs uppercase tracking-wider transition-colors duration-200 ${
+                      isLast 
+                        ? "font-bold text-pink-500 cursor-default" 
+                        : "font-medium text-slate-400 hover:text-pink-500 cursor-pointer"
+                    }`}
                   >
                     {item}
                   </span>
                   {!isLast && (
-                    <FaChevronRight style={{ fontSize: 8, color: "#cbd5e1", marginTop: 0 }} />
+                    <FaChevronRight className="text-[8px] text-slate-300 mt-px" />
                   )}
                 </span>
               );
             })
           ) : (
-            <span style={{ fontSize: "0.75rem", color: "#94a3b8", fontWeight: 500 }}>{breadcrumb}</span>
+            <span className="text-xs text-slate-400 font-medium">
+              {breadcrumb}
+            </span>
           )}
         </div>
       </div>
@@ -66,33 +52,10 @@ export default function PageHeader({
         ) : onAdd ? (
           <button
             onClick={onAdd}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.95]"
-            style={{
-              background: "linear-gradient(135deg, #e11d48 0%, #be123c 100%)", // Rose Gradient
-              color: "#fff",
-              border: "none",
-              borderRadius: 16,
-              padding: "12px 24px",
-              fontSize: "0.9rem",
-              fontWeight: 600,
-              fontFamily: "'Inter', sans-serif",
-              cursor: "pointer",
-              boxShadow: "0 10px 20px rgba(225, 29, 72, 0.2)",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.boxShadow = "0 12px 24px rgba(225, 29, 72, 0.35)";
-              e.currentTarget.style.transform = "translateY(-2px)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.boxShadow = "0 10px 20px rgba(225, 29, 72, 0.2)";
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-gradient-to-br from-pink-400 to-pink-500 text-white border-none rounded-2xl py-3 px-6 text-sm font-semibold shadow-lg shadow-pink-500/20 hover:shadow-xl hover:shadow-pink-500/40 hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
           >
-            <div className="bg-white/20 p-1 rounded-lg">
-                <FaPlus style={{ fontSize: 10 }} />
+            <div className="bg-white/25 p-1 rounded-lg flex items-center justify-center">
+              <FaPlus className="text-[10px]" />
             </div>
             {addLabel || "Tambah Baru"}
           </button>
